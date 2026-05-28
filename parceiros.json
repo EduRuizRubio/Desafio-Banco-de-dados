@@ -1,0 +1,190 @@
+{
+  "partners": [
+    {
+      "id": "1",
+      "tradingName": "Adega da Cerveja - Pinheiros",
+      "ownerName": "Ze da Silva",
+      "document": "1432132123891/0001",
+      "address": {
+        "type": "Point",
+        "coordinates": [
+          -46.57421,
+          -21.785741
+        ]
+      },
+      "coverageArea": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                30,
+                20
+              ],
+              [
+                45,
+                40
+              ],
+              [
+                10,
+                40
+              ],
+              [
+                30,
+                20
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                15,
+                5
+              ],
+              [
+                40,
+                10
+              ],
+              [
+                10,
+                20
+              ],
+              [
+                5,
+                10
+              ],
+              [
+                15,
+                5
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "tradingName": "adega teste",
+      "ownerName": "zé do bar",
+      "document": "128973618792641",
+      "address": {
+        "type": "Point",
+        "coordinates": [
+          -47,
+          -21.5
+        ]
+      },
+      "coverageArea": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                30,
+                20
+              ],
+              [
+                45,
+                40
+              ],
+              [
+                10,
+                40
+              ],
+              [
+                30,
+                20
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                15,
+                5
+              ],
+              [
+                40,
+                10
+              ],
+              [
+                10,
+                20
+              ],
+              [
+                5,
+                10
+              ],
+              [
+                15,
+                5
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "3",
+      "tradingName": "adega da",
+      "ownerName": "zé do lanche",
+      "document": "23513463461436",
+      "address": {
+        "type": "Point",
+        "coordinates": [
+          15,
+          15
+        ]
+      },
+      "coverageArea": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                30,
+                20
+              ],
+              [
+                45,
+                40
+              ],
+              [
+                10,
+                40
+              ],
+              [
+                30,
+                20
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                15,
+                5
+              ],
+              [
+                40,
+                10
+              ],
+              [
+                10,
+                20
+              ],
+              [
+                5,
+                10
+              ],
+              [
+                15,
+                5
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

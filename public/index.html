@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zé Delivery — Parceiros</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      color: #222;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 24px;
+      font-size: 1.6rem;
+      color: #f7a800;
+    }
+
+    /* ---- Abas ---- */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.9rem;
+      border-radius: 4px;
+    }
+
+    .tab-btn.active {
+      background: #f7a800;
+      color: #fff;
+      border-color: #f7a800;
+      font-weight: bold;
+    }
+
+    /* ---- Painel ---- */
+    .panel {
+      display: none;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 20px;
+    }
+
+    .panel.active { display: block; }
+
+    h2 {
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+      border-bottom: 2px solid #f7a800;
+      padding-bottom: 6px;
+    }
+
+    /* ---- Formulário ---- */
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: bold;
+      margin-bottom: 4px;
+      margin-top: 12px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 0.9rem;
+    }
+
+    textarea {
+      resize: vertical;
+      font-family: monospace;
+      font-size: 0.8rem;
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .row > div { flex: 1; }
+
+    button[type="submit"], .btn {
+      margin-top: 16px;
+      width: 100%;
+      padding: 10px;
+      background: #f7a800;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 1rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button[type="submit"]:hover, .btn:hover { background: #d9920a; }
+
+    /* ---- Resultado ---- */
+    .result {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 4px;
+      font-size: 0.88rem;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .result.success {
+      background: #e6f4ea;
+      border: 1px solid #34a853;
+      color: #1e6e38;
+    }
+
+    .result.error {
+      background: #fce8e6;
+      border: 1px solid #d93025;
+      color: #c5221f;
+    }
+
+    .result.info {
+      background: #e8f0fe;
+      border: 1px solid #4285f4;
+      color: #1a54d4;
+    }
+
+    small {
+      display: block;
+      color: #777;
+      font-size: 0.78rem;
+      margin-top: 3px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🍺 Zé Delivery — Gestão de Parceiros</h1>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('criar')" id="tab-criar">➕ Criar Parceiro</button>
+    <button class="tab-btn" onclick="switchTab('buscarId')" id="tab-buscarId">🔍 Buscar por ID</button>
+    <button class="tab-btn" onclick="switchTab('buscarLocal')" id="tab-buscarLocal">📍 Buscar Próximo</button>
+    <button class="tab-btn" onclick="switchTab('listar')" id="tab-listar">📋 Listar Todos</button>
+  </div>
+
+  <!-- ===== ABA 1: CRIAR ===== -->
+  <div class="panel active" id="panel-criar">
+    <h2>Criar novo parceiro</h2>
+    <form id="form-criar" onsubmit="criarParceiro(event)">
+
+      <div class="row">
+        <div>
+          <label for="id">ID</label>
+          <input id="id" type="text" placeholder="Ex: 1" required />
+        </div>
+        <div>
+          <label for="document">Documento (CNPJ)</label>
+          <input id="document" type="text" placeholder="Ex: 1432132123891/0001" required />
+        </div>
+      </div>
+
+      <label for="tradingName">Nome Fantasia</label>
+      <input id="tradingName" type="text" placeholder="Ex: Adega da Cerveja - Pinheiros" required />
+
+      <label for="ownerName">Nome do Dono</label>
+      <input id="ownerName" type="text" placeholder="Ex: Zé da Silva" required />
+
+      <label for="address-lon">Endereço (coordenadas do ponto de venda)</label>
+      <div class="row">
+        <div>
+          <input id="address-lon" type="number" step="any" placeholder="Longitude (Ex: -46.57421)" required />
+        </div>
+        <div>
+          <input id="address-lat" type="number" step="any" placeholder="Latitude (Ex: -21.785741)" required />
+        </div>
+      </div>
+
+      <label for="coverageArea">Área de Cobertura (GeoJSON MultiPolygon)</label>
+      <small>Cole o JSON da área de cobertura abaixo</small>
+      <textarea id="coverageArea" rows="6" required>{
+  "type": "MultiPolygon",
+  "coordinates": [
+    [[[30, 20], [45, 40], [10, 40], [30, 20]]],
+    [[[15, 5], [40, 10], [10, 20], [5, 10], [15, 5]]]
+  ]
+}</textarea>
+
+      <button type="submit">Cadastrar Parceiro</button>
+    </form>
+    <div id="result-criar" class="result" style="display:none;"></div>
+  </div>
+
+  <!-- ===== ABA 2: BUSCAR POR ID ===== -->
+  <div class="panel" id="panel-buscarId">
+    <h2>Buscar parceiro pelo ID</h2>
+    <label for="search-id">ID do parceiro</label>
+    <input id="search-id" type="text" placeholder="Ex: 1" />
+    <button class="btn" onclick="buscarPorId()">Buscar</button>
+    <div id="result-buscarId" class="result" style="display:none;"></div>
+  </div>
+
+  <!-- ===== ABA 3: BUSCAR PRÓXIMO ===== -->
+  <div class="panel" id="panel-buscarLocal">
+    <h2>Buscar parceiro mais próximo</h2>
+    <small style="margin-bottom:10px; display:block;">Insira uma localização para encontrar o parceiro mais próximo cuja área de cobertura inclua esse ponto.</small>
+    <div class="row">
+      <div>
+        <label for="search-lat">Latitude</label>
+        <input id="search-lat" type="number" step="any" placeholder="Ex: 22.5" />
+      </div>
+      <div>
+        <label for="search-lon">Longitude</label>
+        <input id="search-lon" type="number" step="any" placeholder="Ex: 27.5" />
+      </div>
+    </div>
+    <button class="btn" onclick="buscarProximo()">Encontrar Parceiro</button>
+    <div id="result-buscarLocal" class="result" style="display:none;"></div>
+  </div>
+
+  <!-- ===== ABA 4: LISTAR TODOS ===== -->
+  <div class="panel" id="panel-listar">
+    <h2>Todos os parceiros cadastrados</h2>
+    <button class="btn" onclick="listarTodos()">Atualizar Lista</button>
+    <div id="result-listar" class="result" style="display:none;"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
